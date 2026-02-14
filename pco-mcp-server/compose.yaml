@@ -1,0 +1,14 @@
+services:
+  pco-mcp-server:
+    build:
+      context: .
+    image: pco-mcp-server:latest
+    restart: unless-stopped
+    environment:
+      PCO_CLIENT_ID: ${PCO_CLIENT_ID}
+      PCO_CLIENT_SECRET: ${PCO_CLIENT_SECRET}
+      PORT: ${PORT:-3333}
+      HOST: 0.0.0.0
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "3333:3333"
